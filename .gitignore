@@ -1,8 +1,2 @@
-# Marked down file
-*.md
-
-# Node modules
-node_modules    
-
-# Tailwind config
-js/tailwind-config.js
+# Instructions
+INSTRUCTIONS.md
