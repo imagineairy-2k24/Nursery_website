@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Little Stars Nursery School</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- External Configuration and Stylings -->
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="text-secondary font-sans antialiased overflow-x-hidden pt-0 m-0">
+
+    <!-- Floating WhatsApp Button -->
+    <a href="#" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Top Navigation -->
+    <nav class="bg-white sticky top-0 z-40 border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="text-3xl text-yellow-500">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <h1 class="text-primary font-black text-xl tracking-tight">Little Stars</h1>
+                        <p class="text-xs text-gray-500 font-bold tracking-widest uppercase">Nursery School</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center font-bold text-gray-600">
+                    <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                    <a href="about.html" class="text-primary border-b-2 border-primary pb-1">About Us</a>
+                    <a href="programs.html" class="hover:text-primary transition-colors">Programs</a>
+                    <a href="gallery.html" class="hover:text-primary transition-colors">Gallery</a>
+                    <a href="contact.html" class="hover:text-primary transition-colors">Contact</a>
+                </div>
+
+                <!-- WhatsApp CTA -->
+                <div class="hidden md:block">
+                    <a href="#" class="bg-[#22c55e] hover:bg-[#16a34a] text-white font-bold py-2.5 px-6 rounded-full transition-all flex items-center gap-2 shadow-sm hover:shadow-md">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Chat on WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-primary text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Side Drawer Overlay -->
+    <div id="drawer-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] hidden transition-opacity duration-300 opacity-0"></div>
+
+    <!-- Side Drawer -->
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[80%] max-w-[320px] bg-white z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between px-6 py-5 border-b border-gray-100">
+            <div class="flex items-center gap-2">
+                <div class="text-2xl text-yellow-500"><i class="fa-solid fa-star"></i></div>
+                <div class="leading-tight">
+                    <p class="text-primary font-black text-lg tracking-tight">Little Stars</p>
+                    <p class="text-xs text-gray-500 font-bold tracking-widest uppercase">Nursery School</p>
+                </div>
+            </div>
+            <button id="drawer-close-btn" class="text-gray-400 hover:text-gray-700 text-2xl transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Nav Links -->
+        <nav class="flex flex-col p-6 gap-1 font-bold text-gray-700 flex-1 overflow-y-auto">
+            <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 hover:text-primary transition-colors">
+                <i class="fa-solid fa-house text-primary w-5 text-center"></i> Home
+            </a>
+            <a href="about.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 hover:text-primary transition-colors">
+                <i class="fa-solid fa-circle-info text-primary w-5 text-center"></i> About Us
+            </a>
+            <a href="programs.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 hover:text-primary transition-colors">
+                <i class="fa-solid fa-graduation-cap text-primary w-5 text-center"></i> Programs
+            </a>
+            <a href="gallery.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 hover:text-primary transition-colors">
+                <i class="fa-solid fa-images text-primary w-5 text-center"></i> Gallery
+            </a>
+            <a href="contact.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 hover:text-primary transition-colors">
+                <i class="fa-solid fa-envelope text-primary w-5 text-center"></i> Contact
+            </a>
+        </nav>
+
+        <!-- Drawer Footer CTA -->
+        <div class="p-6 border-t border-gray-100">
+            <a href="#" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full transition-all flex items-center justify-center gap-2 shadow-lg text-base">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Chat on WhatsApp</span>
+            </a>
+        </div>
+    </div>
+
+
+    <!-- Hero Section (About Us) -->
+    <section class="relative bg-white pt-10 lg:pt-0 overflow-hidden">
+        <!-- Background Image area (absolute right half) -->
+        <div class="absolute inset-0 z-0 hidden lg:block">
+            <div class="absolute top-0 right-0 w-[55%] h-[110%]">
+                <img src="https://images.pexels.com/photos/8948332/pexels-photo-8948332.jpeg?auto=compress&cs=tinysrgb&w=800&q=80" alt="Teacher with preschoolers" class="w-full h-full object-cover">
+                <!-- Fade gradient to blend image with white background -->
+                <div class="absolute inset-0 bg-gradient-to-r from-white via-white/70 to-transparent w-1/3"></div>
+            </div>
+            <!-- Background clear gradient left side -->
+            <div class="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-br from-yellow-50/50 via-white to-white"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-16 lg:pt-32 pb-40">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                
+                <!-- Text Content -->
+                <div class="max-w-xl relative p-4 lg:p-0 bg-white/90 lg:bg-transparent rounded-2xl lg:rounded-none backdrop-blur-sm lg:backdrop-blur-none">
+                    
+                    <!-- ABOUT US Badge -->
+                    <div class="inline-block mb-6 bg-[#fdef8a] text-yellow-900 font-extrabold px-4 py-1.5 rounded-full text-xs tracking-wider uppercase">
+                        ABOUT US
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-[3.8rem] font-black text-[#1e3a8a] leading-[1.1] mb-6 tracking-tight">
+                        Where Little Minds<br class="hidden lg:block"> Grow with <span class="text-[#f43f5e]">Love <i class="fa-regular fa-heart"></i></span>
+                    </h1>
+                    
+                    <p class="text-lg text-gray-600 mb-8 font-medium max-w-md leading-relaxed">
+                        We provide a safe, nurturing, and stimulating environment where children develop confidence, curiosity, and a lifelong love for learning.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="bg-[#22c55e] hover:bg-[#16a34a] text-white font-bold py-3.5 px-8 rounded-full transition-all flex items-center gap-2 shadow-lg shadow-green-200 text-lg">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile Image (visible only on small screens) -->
+                <div class="lg:hidden relative block h-[350px] w-full rounded-3xl overflow-hidden mt-8 shadow-md">
+                    <img src="https://images.pexels.com/photos/8612921/pexels-photo-8612921.jpeg?auto=compress&cs=tinysrgb&w=800&q=80" alt="Kids playing" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+
+        <!-- Single Purple Wave Divider -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] z-10 pointer-events-none">
+            <svg class="relative block w-full h-[100px] lg:h-[140px]" style="transform: scaleX(1.1);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <!-- Underlayer purple swoosh -->
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V120H0Z" fill="#8b5cf6" opacity="0.6"></path>
+                <!-- Main white cutout -->
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C50.21,114.78,103.54,124.96,156.41,123.82,212.18,122.61,266.6,90.46,321.39,56.44Z" fill="#ffffff"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="py-16 bg-white relative z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Vision Card -->
+                <div class="bg-[#faf5ff] rounded-3xl p-8 lg:p-10 flex flex-col sm:flex-row gap-6 items-start border border-purple-50 shadow-sm transition-transform hover:-translate-y-1 hover:shadow-md">
+                    <div class="w-20 h-20 shrink-0 bg-[#e9d5ff] rounded-full flex items-center justify-center text-purple-600 text-3xl shadow-sm relative overflow-hidden">
+                        <!-- subtle ripple rings behind icon -->
+                        <div class="absolute w-24 h-24 border-2 border-purple-300 rounded-full opacity-20"></div>
+                        <div class="absolute w-16 h-16 border-2 border-purple-300 rounded-full opacity-40"></div>
+                        <i class="fa-solid fa-telescope relative z-10"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black text-[#1e3a8a] mb-3 tracking-tight">Our Vision</h3>
+                        <p class="text-gray-600 font-medium leading-relaxed text-sm lg:text-base">
+                            To be a leading early learning center that inspires children to discover their potential, embrace creativity, and grow into compassionate, confident individuals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mission Card -->
+                <div class="bg-[#fff7ed] rounded-3xl p-8 lg:p-10 flex flex-col sm:flex-row gap-6 items-start border border-orange-50 shadow-sm transition-transform hover:-translate-y-1 hover:shadow-md">
+                    <div class="w-20 h-20 shrink-0 bg-[#fed7aa] rounded-full flex items-center justify-center text-orange-500 text-3xl shadow-sm relative overflow-hidden">
+                        <div class="absolute w-24 h-24 border-2 border-orange-300 rounded-full opacity-20"></div>
+                        <div class="absolute w-16 h-16 border-2 border-orange-300 rounded-full opacity-40"></div>
+                        <i class="fa-solid fa-bullseye relative z-10"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black text-[#1e3a8a] mb-3 tracking-tight">Our Mission</h3>
+                        <p class="text-gray-600 font-medium leading-relaxed text-sm lg:text-base">
+                            To deliver joyful, play-based learning experiences that build strong foundations for academic success and life skills, while nurturing every child's unique journey.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Grid Section -->
+    <section class="py-4 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                
+                <!-- Left: Our Teaching Approach -->
+                <div class="lg:col-span-4 flex flex-col">
+                    <h2 class="text-3xl lg:text-[2rem] font-black text-[#1e3a8a] mb-4">Our Teaching Approach</h2>
+                    <p class="text-gray-600 font-medium text-sm mb-8">
+                        We believe children learn best when they are happy, engaged, and free to explore. Our play-based curriculum encourages curiosity, creativity, and critical thinking.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <!-- Approach Item 1 -->
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 bg-green-500 rounded-full flex items-center justify-center text-white text-xl shadow-sm">
+                                <i class="fa-solid fa-puzzle-piece"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-[#1e3a8a] text-base mb-1">Play-Based Learning</h4>
+                                <p class="text-gray-500 text-sm font-medium">Learning through play, exploration, and real-life experiences.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Approach Item 2 -->
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 bg-blue-400 rounded-full flex items-center justify-center text-white text-xl shadow-sm">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-[#1e3a8a] text-base mb-1">Child-Centered</h4>
+                                <p class="text-gray-500 text-sm font-medium">Every child is unique, and we support their individual pace.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Approach Item 3 -->
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 bg-orange-500 rounded-full flex items-center justify-center text-white text-xl shadow-sm">
+                                <i class="fa-regular fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-[#1e3a8a] text-base mb-1">Holistic Growth</h4>
+                                <p class="text-gray-500 text-sm font-medium">Focusing on cognitive, emotional, social, and physical development.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Center: Highlight Image -->
+                <div class="lg:col-span-4 w-full h-[450px] lg:h-[550px]">
+                    <img src="https://images.pexels.com/photos/8922518/pexels-photo-8922518.jpeg?auto=compress&cs=tinysrgb&w=800&q=80" alt="Teacher reading to children" class="w-full h-full object-cover rounded-[2rem] shadow-md border-4 border-white">
+                </div>
+                
+                <!-- Right: Our Faculty -->
+                <div class="lg:col-span-4 bg-[#f8fafc] rounded-[2rem] p-8 border border-gray-100 shadow-sm">
+                    <h2 class="text-3xl lg:text-[2rem] font-black text-[#1e3a8a] mb-4">Our Faculty</h2>
+                    <p class="text-gray-600 font-medium text-sm mb-8 pb-4 border-b border-gray-200">
+                        Our teachers are passionate, experienced, and dedicated to creating a second home for your child.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <!-- Faculty 1 -->
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-gray-50 hover:shadow transition-shadow">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Ms. Anjali Sharma" class="w-16 h-16 rounded-full object-cover border-2 border-yellow-200">
+                            <div>
+                                <h4 class="font-bold text-[#1e3a8a] text-sm">Ms. Anjali Sharma</h4>
+                                <p class="text-gray-900 text-xs font-semibold">Lead Educator</p>
+                                <p class="text-gray-500 text-xs mt-0.5">8+ Years of Experience</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Faculty 2 -->
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-gray-50 hover:shadow transition-shadow">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Mr. Rohan Mehta" class="w-16 h-16 rounded-full object-cover border-2 border-blue-200">
+                            <div>
+                                <h4 class="font-bold text-[#1e3a8a] text-sm">Mr. Rohan Mehta</h4>
+                                <p class="text-gray-900 text-xs font-semibold">Early Learning Specialist</p>
+                                <p class="text-gray-500 text-xs mt-0.5">6+ Years of Experience</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Wrapper Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Full width light green pill banner -->
+            <div class="bg-gradient-to-r from-emerald-50 to-green-100 rounded-3xl lg:rounded-full py-8 px-6 lg:px-12 border border-green-200">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 divide-none md:divide-x-2 divide-green-200/50">
+                    
+                    <!-- Stat 1 -->
+                    <div class="flex items-center gap-4 justify-center lg:justify-start">
+                        <i class="fa-regular fa-face-smile text-4xl text-yellow-500"></i>
+                        <div>
+                            <p class="text-3xl font-black text-[#1e3a8a] leading-none mb-1">10+</p>
+                            <p class="text-sm text-gray-700 font-medium uppercase tracking-tight">Years of Excellence</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat 2 -->
+                    <div class="flex items-center gap-4 justify-center lg:justify-center md:pl-6">
+                        <i class="fa-solid fa-users text-3xl text-green-500"></i>
+                        <div>
+                            <p class="text-3xl font-black text-[#1e3a8a] leading-none mb-1">500+</p>
+                            <p class="text-sm text-gray-700 font-medium uppercase tracking-tight">Happy Students</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat 3 -->
+                    <div class="flex items-center gap-4 justify-center lg:justify-center lg:pl-6">
+                        <i class="fa-solid fa-user-tie text-3xl text-blue-400"></i>
+                        <div>
+                            <p class="text-3xl font-black text-[#1e3a8a] leading-none mb-1">25+</p>
+                            <p class="text-sm text-gray-700 font-medium uppercase tracking-tight">Qualified Teachers</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat 4 -->
+                    <div class="flex items-center gap-4 justify-center lg:justify-end lg:pl-6">
+                        <i class="fa-solid fa-shield-halved text-3xl text-emerald-500"></i>
+                        <div>
+                            <p class="text-3xl font-black text-[#1e3a8a] leading-none mb-1">100%</p>
+                            <p class="text-sm text-gray-700 font-medium uppercase tracking-tight">Safe & Secure Environment</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a2332] text-gray-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="text-3xl text-yellow-500">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="leading-tight">
+                            <h2 class="text-white font-black text-xl tracking-tight">Little Stars</h2>
+                            <p class="text-xs text-blue-300 font-bold tracking-widest uppercase">Nursery School</p>
+                        </div>
+                    </div>
+                    <p class="text-sm font-medium leading-relaxed mb-6">
+                        Nurturing young minds with care, creativity, and confidence.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-blue-500 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-pink-500 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-green-500 hover:text-white transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-3 text-sm font-medium">
+                        <li><a href="index.html" class="hover:text-yellow-400 transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-yellow-400 transition-colors text-yellow-400">About Us</a></li>
+                        <li><a href="programs.html" class="hover:text-yellow-400 transition-colors">Programs</a></li>
+                        <li><a href="gallery.html" class="hover:text-yellow-400 transition-colors">Gallery</a></li>
+                        <li><a href="contact.html" class="hover:text-yellow-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">Contact Us</h3>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-yellow-400"></i>
+                            <span>123 Green Avenue, Whitefield,<br>Bangalore - 560066</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-yellow-400"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-yellow-400"></i>
+                            <span>hello@littlestars.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Timings -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">School Timings</h3>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-regular fa-calendar mt-1 text-yellow-400"></i>
+                            <div>
+                                <p class="text-white">Monday - Friday</p>
+                                <p>8:30 AM - 1:30 PM</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-regular fa-calendar mt-1 text-yellow-400"></i>
+                            <div>
+                                <p class="text-white">Saturday</p>
+                                <p>9:00 AM - 12:00 PM</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-gray-500">
+                <p>&copy; 2026 Little Stars Nursery School. All Rights Reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-white transition-colors">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main Application Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

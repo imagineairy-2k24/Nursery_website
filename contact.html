@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Little Stars Nursery School</title>
+    <!-- External Configuration and Stylings -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="text-secondary font-sans antialiased overflow-x-hidden pt-0 m-0">
+
+    <!-- Floating WhatsApp Button -->
+    <a href="#" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Top Navigation -->
+    <nav class="bg-white sticky top-0 z-40 border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="text-3xl text-yellow-500">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <h1 class="text-primary font-black text-xl tracking-tight">Little Stars</h1>
+                        <p class="text-xs text-gray-500 font-bold tracking-widest uppercase">Nursery School</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center font-bold text-gray-600">
+                    <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                    <a href="about.html" class="hover:text-primary transition-colors">About Us</a>
+                    <a href="programs.html" class="hover:text-primary transition-colors">Programs</a>
+                    <a href="gallery.html" class="hover:text-primary transition-colors">Gallery</a>
+                    <a href="contact.html" class="text-primary border-b-2 border-primary pb-1">Contact</a>
+                </div>
+
+                <!-- WhatsApp CTA -->
+                <div class="hidden md:block">
+                    <a href="#" class="bg-[#22c55e] hover:bg-[#16a34a] text-white font-bold py-2.5 px-6 rounded-full transition-all flex items-center gap-2 shadow-sm hover:shadow-md">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Chat on WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-primary text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Side Drawer Overlay -->
+    <div id="drawer-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] hidden transition-opacity duration-300 opacity-0"></div>
+
+    <!-- Side Drawer -->
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[80%] max-w-[320px] bg-white z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between px-6 py-5 border-b border-gray-100">
+            <div class="flex items-center gap-2">
+                <div class="text-2xl text-yellow-500"><i class="fa-solid fa-star"></i></div>
+                <div class="leading-tight">
+                    <p class="text-primary font-black text-lg tracking-tight">Little Stars</p>
+                    <p class="text-xs text-gray-500 font-bold tracking-widest uppercase">Nursery School</p>
+                </div>
+            </div>
+            <button id="drawer-close-btn" class="text-gray-400 hover:text-gray-700 text-2xl transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Nav Links -->
+        <nav class="flex flex-col p-6 gap-1 font-bold text-gray-700 flex-1 overflow-y-auto">
+            <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 hover:text-primary transition-colors">
+                <i class="fa-solid fa-house text-primary w-5 text-center"></i> Home
+            </a>
+            <a href="about.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 hover:text-primary transition-colors">
+                <i class="fa-solid fa-circle-info text-primary w-5 text-center"></i> About Us
+            </a>
+            <a href="programs.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 hover:text-primary transition-colors">
+                <i class="fa-solid fa-graduation-cap text-primary w-5 text-center"></i> Programs
+            </a>
+            <a href="gallery.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 hover:text-primary transition-colors">
+                <i class="fa-solid fa-images text-primary w-5 text-center"></i> Gallery
+            </a>
+            <a href="contact.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 hover:text-primary transition-colors">
+                <i class="fa-solid fa-envelope text-primary w-5 text-center"></i> Contact
+            </a>
+        </nav>
+
+        <!-- Drawer Footer CTA -->
+        <div class="p-6 border-t border-gray-100">
+            <a href="#" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full transition-all flex items-center justify-center gap-2 shadow-lg text-base">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Chat on WhatsApp</span>
+            </a>
+        </div>
+    </div>
+
+
+    <!-- Page Header -->
+    <section class="bg-[#faf5ff] py-16 lg:py-24 relative overflow-hidden border-b border-purple-100">
+        <!-- Floating decors -->
+        <div class="absolute right-10 top-10 text-yellow-400 text-4xl animate-bounce"><i class="fa-regular fa-paper-plane"></i></div>
+        <div class="absolute left-10 bottom-10 text-blue-300 text-3xl"><i class="fa-solid fa-phone-volume"></i></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-block mb-4 bg-purple-100 text-purple-700 font-extrabold px-4 py-1.5 rounded-full text-xs tracking-wider uppercase shadow-sm">
+                GET IN TOUCH
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black text-[#1e3a8a] mb-4 tracking-tight">We'd Love to Hear From You!</h1>
+            <p class="text-lg text-gray-600 font-medium">Whether you're curious about our programs, scheduling a visit, or simply want to say hello, our team is ready to answer all your questions.</p>
+        </div>
+    </section>
+
+    <!-- Main Contact Section -->
+    <section class="py-16 md:py-20 bg-white relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                
+                <!-- Left: Contact Details & Action -->
+                <div>
+                    <h2 class="text-3xl font-black text-[#1e3a8a] mb-8">Contact Information</h2>
+                    
+                    <div class="space-y-6 mb-10">
+                        <!-- Address -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 bg-red-50 text-red-500 rounded-full flex shrink-0 items-center justify-center text-xl shadow-sm border border-red-100">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-[#1e3a8a] text-lg mb-1">Our Location</h4>
+                                <p class="text-gray-600 font-medium">123 Green Avenue, Whitefield,<br>Bangalore - 560066</p>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 bg-blue-50 text-blue-500 rounded-full flex shrink-0 items-center justify-center text-xl shadow-sm border border-blue-100">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-[#1e3a8a] text-lg mb-1">Call Us</h4>
+                                <p class="text-gray-600 font-medium">+91 98765 43210</p>
+                                <p class="text-sm text-gray-400 font-semibold mt-1">Mon-Sat: 8:30 AM - 4:00 PM</p>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 bg-yellow-50 text-yellow-600 rounded-full flex shrink-0 items-center justify-center text-xl shadow-sm border border-yellow-100">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-[#1e3a8a] text-lg mb-1">Email Us</h4>
+                                <p class="text-gray-600 font-medium">hello@littlestars.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Action Banner (Replacing Forms) -->
+                    <div class="bg-gradient-to-r from-green-50 to-[#dcfce7] p-8 rounded-3xl border border-green-200 shadow-sm relative overflow-hidden">
+                        <div class="absolute right-[-20px] top-[-20px] text-green-200 text-8xl opacity-30">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-black text-green-800 mb-2">Fastest way to reach us!</h3>
+                            <p class="text-green-700 font-medium text-sm mb-6 max-w-sm">Skip the lengthy forms. Send us a message directly on WhatsApp and we will get back to you within minutes.</p>
+                            <a href="#" class="inline-flex bg-[#22c55e] hover:bg-[#16a34a] text-white font-bold py-4 px-8 rounded-full transition-all flex items-center gap-3 shadow-md text-lg transform hover:-translate-y-1">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                Start Chat Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Map / Visit Us -->
+                <div class="h-full flex flex-col">
+                    <h2 class="text-3xl font-black text-[#1e3a8a] mb-8">Visit Us</h2>
+                    
+                    <div class="bg-gray-100 rounded-[2rem] overflow-hidden flex-grow shadow-md border-4 border-white relative min-h-[400px]">
+                        <!-- Embedded Google Map -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.893816550672!2d77.7288643152697!3d12.978644490851458!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae11f35d0dfc83%3A0x30cafa51274cb760!2sWhitefield%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1682333742491!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="absolute inset-0">
+                        </iframe>
+                    </div>
+
+                    <p class="text-center text-sm text-gray-500 font-bold mt-4"><i class="fa-solid fa-car text-blue-400 mr-2"></i> Parking is available right outside the gate.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a2332] text-gray-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="text-3xl text-yellow-500">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="leading-tight">
+                            <h2 class="text-white font-black text-xl tracking-tight">Little Stars</h2>
+                            <p class="text-xs text-blue-300 font-bold tracking-widest uppercase">Nursery School</p>
+                        </div>
+                    </div>
+                    <p class="text-sm font-medium leading-relaxed mb-6">
+                        Nurturing young minds with care, creativity, and confidence.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-blue-500 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-pink-500 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-green-500 hover:text-white transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-3 text-sm font-medium">
+                        <li><a href="index.html" class="hover:text-yellow-400 transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-yellow-400 transition-colors">About Us</a></li>
+                        <li><a href="programs.html" class="hover:text-yellow-400 transition-colors">Programs</a></li>
+                        <li><a href="gallery.html" class="hover:text-yellow-400 transition-colors">Gallery</a></li>
+                        <li><a href="contact.html" class="hover:text-yellow-400 transition-colors text-yellow-400">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">Contact Us</h3>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-yellow-400"></i>
+                            <span>123 Green Avenue, Whitefield,<br>Bangalore - 560066</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-yellow-400"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-yellow-400"></i>
+                            <span>hello@littlestars.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Timings -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">School Timings</h3>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-regular fa-calendar mt-1 text-yellow-400"></i>
+                            <div>
+                                <p class="text-white">Monday - Friday</p>
+                                <p>8:30 AM - 1:30 PM</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-regular fa-calendar mt-1 text-yellow-400"></i>
+                            <div>
+                                <p class="text-white">Saturday</p>
+                                <p>9:00 AM - 12:00 PM</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-gray-500">
+                <p>&copy; 2026 Little Stars Nursery School. All Rights Reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-white transition-colors">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main Application Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

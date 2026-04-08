@@ -1,0 +1,16 @@
+/* Base styles and custom utilities */
+body {
+    background-color: #fafaf9; /* Warm off-white */
+}
+
+/* Custom utility for text balancing if unsupported natively by Tailwind without arbitrary values */
+.text-balance {
+    text-wrap: balance;
+}
+
+/* Helper classes */
+.bg-blob {
+    position: absolute;
+    z-index: -1;
+    opacity: 0.4;
+}
