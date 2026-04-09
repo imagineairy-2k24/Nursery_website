@@ -123,24 +123,18 @@
                 <img src="images/home_hero.jpg" alt="Happy child playing" class="w-full h-full object-cover object-right">
             </div>
             
-            <!-- Layer 1: Subtle dark overlay to push background back slightly across the board -->
-            <div class="absolute inset-0 w-full h-full bg-black/10"></div>
+            <!-- Light vignette only — keeps photo colors truer than a heavy white wash -->
+            <div class="absolute inset-0 w-full h-full bg-black/5"></div>
             
-            <!-- Layer 2: Main seamless blend from solid white text area to transparent -->
-            <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-white via-white/80 to-transparent"></div>
-            
-            <!-- Layer 3: Extra softening gradient specifically for text legibility, fading out completely -->
-            <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-white/90 via-white/40 to-transparent"></div>
+            <!-- Single gradient: solid white only behind the copy; clears by ~mid viewport so the photo stays vivid on the right -->
+            <div class="absolute inset-0 w-full h-full bg-[linear-gradient(90deg,rgba(255,255,255,0.97)_0%,rgba(255,255,255,0.88)_14%,rgba(255,255,255,0.45)_32%,rgba(255,255,255,0.12)_45%,transparent_58%)]"></div>
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pt-8 lg:pt-16 pb-32">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
                 
                 <!-- Text Content -->
-                <div class="max-w-xl relative p-4 lg:p-0 bg-white/80 lg:bg-transparent rounded-2xl lg:rounded-none backdrop-blur-sm lg:backdrop-blur-none">
-                    
-                    <!-- Decorative floating icons for text side -->
-                    <div class="absolute -top-12 left-0 text-blue-300 text-2xl hidden lg:block"><i class="fa-solid fa-star"></i></div>
+                <div class="max-w-xl relative p-4 lg:p-0">
                     
                     <div class="flex items-center gap-3 mb-6">
                         <!-- Admission Badge -->
@@ -175,13 +169,8 @@
                     <img src="images/home_hero.jpg" alt="Happy child" class="w-full h-full object-cover">
                 </div>
             </div>
-            
 
-            
-            <!-- Added sun icon -->
-            <div class="absolute right-10 md:right-[40%] top-20 text-[#eab308] text-5xl z-20 animate-[spin_10s_linear_infinite]"><i class="fa-regular fa-sun"></i></div>
-            <!-- Added star icon on image -->
-            <div class="absolute lg:right-[30%] lg:top-[40%] text-yellow-400 text-2xl hidden lg:block z-20"><i class="fa-solid fa-star"></i></div>
+            <div class="absolute right-10 md:right-[40%] top-20 text-[#eab308] text-5xl z-20 animate-[spin_10s_linear_infinite] pointer-events-none"><i class="fa-regular fa-sun"></i></div>
         </div>
 
         <!-- Custom SVG Wave Divider -->
