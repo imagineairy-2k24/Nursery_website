@@ -8,6 +8,14 @@ body {
     text-wrap: balance;
 }
 
+/* Home mobile hero: align focal point with desktop (object-right feel), reduce harsh vertical crop */
+@media (max-width: 1023px) {
+    .hero-mobile-home-photo {
+        object-fit: cover;
+        object-position: 82% 32%;
+    }
+}
+
 /* Helper classes */
 .bg-blob {
     position: absolute;

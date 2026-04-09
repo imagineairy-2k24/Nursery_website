@@ -115,7 +115,7 @@
 
 
     <!-- Hero Section (About Us) -->
-    <section class="relative bg-white pt-10 lg:pt-0 overflow-hidden">
+    <section class="relative bg-white pt-0 lg:pt-0 overflow-hidden">
         <!-- Background Image area -->
         <div class="absolute inset-0 z-0 hidden lg:block">
             <div class="absolute inset-0 w-full h-full">
@@ -125,36 +125,46 @@
             <div class="absolute inset-0 w-full h-full bg-[linear-gradient(90deg,rgba(255,255,255,0.97)_0%,rgba(255,255,255,0.88)_14%,rgba(255,255,255,0.45)_32%,rgba(255,255,255,0.12)_45%,transparent_58%)]"></div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pt-8 lg:pt-16 pb-32">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-                
-                <!-- Text Content -->
-                <div class="max-w-xl relative p-4 lg:p-0">
-                    
-                    <!-- ABOUT US Badge -->
-                    <div class="inline-block mb-6 bg-[#fdef8a] text-yellow-900 font-extrabold px-4 py-1.5 rounded-full text-xs tracking-wider uppercase">
+        <div class="lg:hidden relative z-20 min-h-[calc(100svh-5rem)] w-full">
+            <img src="images/about_hero.jpg" alt="Teacher with preschoolers" class="absolute inset-0 h-full w-full object-cover object-center" decoding="async">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25"></div>
+            <div class="relative z-10 mx-auto flex min-h-[calc(100svh-5rem)] w-full max-w-lg flex-col justify-between px-5 pb-40 pt-10 sm:px-6 sm:pt-12">
+                <div class="max-w-md">
+                    <div class="mb-5 inline-block w-fit rounded-full bg-[#fdef8a] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-yellow-900 shadow-md">
                         ABOUT US
                     </div>
-                    
-                    <h1 class="text-5xl md:text-[3.8rem] font-black text-[#1e3a8a] leading-[1.1] mb-6 tracking-tight">
-                        Where Little Minds<br class="hidden lg:block"> Grow with <span class="text-[#f43f5e]">Love <i class="fa-regular fa-heart"></i></span>
+                    <h1 class="text-4xl font-black leading-[1.08] tracking-tight text-white drop-shadow-lg sm:text-[2.65rem]">
+                        Where Little Minds Grow with <span class="text-[#fda4af]">Love <i class="fa-regular fa-heart"></i></span>
                     </h1>
-                    
-                    <p class="text-lg text-gray-800 mb-8 font-medium max-w-md leading-relaxed">
+                </div>
+                <div class="max-w-md pb-1">
+                    <p class="mb-6 text-lg font-medium leading-relaxed text-white/95 drop-shadow-md">
                         We provide a safe, nurturing, and stimulating environment where children develop confidence, curiosity, and a lifelong love for learning.
                     </p>
-                    
-                    <div class="flex flex-wrap gap-4">
-                        <a href="#" class="bg-[#22c55e] hover:bg-[#16a34a] text-white font-bold py-3.5 px-8 rounded-full transition-all flex items-center gap-2 shadow-lg shadow-green-200 text-lg">
-                            <i class="fa-brands fa-whatsapp text-xl"></i>
-                            Chat on WhatsApp
-                        </a>
-                    </div>
+                    <a href="#" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#22c55e] px-8 py-4 text-base font-bold text-white shadow-lg transition-all hover:bg-[#16a34a] sm:w-auto">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        Chat on WhatsApp
+                    </a>
                 </div>
+            </div>
+        </div>
 
-                <!-- Mobile Image (visible only on small screens) -->
-                <div class="lg:hidden relative block h-[400px] w-full rounded-3xl overflow-hidden mt-8 shadow-xl">
-                    <img src="images/about_hero.jpg" alt="Kids playing" class="w-full h-full object-cover">
+        <div class="relative z-20 mx-auto hidden w-full max-w-7xl px-4 sm:px-6 lg:block lg:px-8 pb-32 pt-16">
+            <div class="max-w-xl relative">
+                <div class="inline-block mb-6 bg-[#fdef8a] text-yellow-900 font-extrabold px-4 py-1.5 rounded-full text-xs tracking-wider uppercase">
+                    ABOUT US
+                </div>
+                <h1 class="text-[3.8rem] font-black text-[#1e3a8a] leading-[1.1] mb-6 tracking-tight">
+                    Where Little Minds<br> Grow with <span class="text-[#f43f5e]">Love <i class="fa-regular fa-heart"></i></span>
+                </h1>
+                <p class="text-lg text-gray-800 mb-8 font-medium max-w-md leading-relaxed">
+                    We provide a safe, nurturing, and stimulating environment where children develop confidence, curiosity, and a lifelong love for learning.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#" class="bg-[#22c55e] hover:bg-[#16a34a] text-white font-bold py-3.5 px-8 rounded-full transition-all flex items-center gap-2 shadow-lg shadow-green-200 text-lg">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        Chat on WhatsApp
+                    </a>
                 </div>
             </div>
         </div>
